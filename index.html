@@ -1,7 +1,36 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#101516"><title>BB DAW</title>
 <style>
 *{box-sizing:border-box;touch-action:manipulation}body{background:#101516;color:#eef4ed;font:14px system-ui;margin:0;color-scheme:dark;--a:#a9e4b7;--line:#334043}main{max-width:780px;margin:auto;padding:12px 12px calc(22px + env(safe-area-inset-bottom))}button,select,input{font:inherit;font-weight:600;border:0;color:inherit;background:#253033;padding:0 11px;border-radius:9px;height:40px;min-width:0;accent-color:var(--a)}button{cursor:pointer;white-space:nowrap}#panel>.row+.row{margin-top:9px}#keys .pressed{box-shadow:inset 0 -8px #0002}#transport button{font-size:16px}#tracks{scroll-snap-type:x proximity}#tracks button{scroll-snap-align:start}input,select{font-size:16px}#tracks #plus{position:sticky;right:0;flex-shrink:0;width:39px;background:#344043;box-shadow:-5px 0 10px #10151688}button:active,.pressed{filter:brightness(1.4)}button:disabled{opacity:.38}select{max-width:100%}button.active,.go{background:var(--a);color:#112122}.row,nav,header{display:flex;gap:6px;align-items:center}header{margin:0 0 13px}header b{font-size:17px;white-space:nowrap;letter-spacing:-.7px}header input{background:none;font-weight:500;text-overflow:ellipsis}small,#status{font-size:12px;color:#b1bfbd}.fill,nav button{flex:1;min-width:0}.muted{color:#abbab9}#transport{padding:9px;background:#192123;border:1px solid var(--line);border-radius:13px}#tempo{width:68px;font-size:19px;text-align:center;padding:0;font-variant-numeric:tabular-nums;background:none}#position{font:600 19px monospace;color:var(--a);text-align:center}#rec.on{background:#f87d72;color:#151817}#rec:not(.on){color:#ff9487}.scroll{display:flex;overflow:auto;gap:7px;padding:12px 0;scrollbar-width:none}#tracks button{flex:none;width:127px;height:70px;text-align:left;background:#192123;border:1px solid #384345;font-size:12px;overflow:hidden;text-overflow:ellipsis}#tracks canvas{display:block;width:100%;height:26px;margin-top:7px}#tracks .sel{border-color:var(--a);background:#253032}#tracks #plus{width:51px;font-size:24px;text-align:center}nav{background:#192123;padding:4px;border-radius:11px}nav button{background:transparent;padding:0 5px;color:#a8b6b6}section{margin-top:12px}#board{display:grid;grid-template-columns:43px repeat(16,1fr);gap:3px;margin:10px 0;user-select:none}#board button{border-radius:4px;height:clamp(24px,3.6vh,37px);padding:0;background:#242d30;font-size:11px}#board .beat{background:#344044}#board .cursor{box-shadow:inset 0 0 0 1px #e2eccc99}#board .hit{background:var(--a);color:#111}#board .tail{background:color-mix(in srgb,var(--a) 43%,#243031)}#board .lab{background:none;color:#c1ceca}#board .now{box-shadow:inset 0 -4px #fff;filter:brightness(1.35)}#board .num{font:11px monospace;height:24px;color:#aab8b9}#board .num.cursor{color:var(--a)}#board .hit:after{content:'•'}#keys{position:relative;display:flex;gap:3px;height:clamp(160px,31vh,260px);margin:14px 0}#keys button{touch-action:none;user-select:none;-webkit-user-select:none;height:100%;padding:0 0 16px;color:#152024;background:#eeeadd;flex:1;display:flex;align-items:end;justify-content:center;border-radius:6px}#keys .black{height:60%;position:absolute;top:0;background:#172022;color:white;z-index:1;width:8.5%;border:1px solid #455152}#keys button.pressed{background:var(--a);color:#111}#keys.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#keys.pads button{align-items:center;padding:0;background:#334043;color:white;border-bottom:3px solid var(--a)}#keys.pads .pressed{background:var(--a);color:#111}#status{min-height:32px;padding-top:10px;line-height:1.5}.small button,.small select{padding:0 8px;height:36px;font-size:13px}.small{justify-content:space-between}#panel label{display:flex;align-items:center;gap:8px;margin:3px 0}input[type=range]{padding:0;flex:1}output{font:13px monospace;color:var(--a)}details,.card{background:#192123;padding:12px;border-radius:12px;margin-top:9px}summary{cursor:pointer;font-weight:650;padding:6px 0}dialog{background:#1c2729;color:white;border:1px solid #415054;width:min(405px,94vw);border-radius:16px}dialog::backdrop{background:#0009}dialog button{width:100%;margin:4px 0}p{line-height:1.55;color:#b9c7c7}svg{vertical-align:middle}.warn{color:#ffa096}#bottom{margin-top:12px}#bottom input{width:60px}#bottom label{font-size:12px;color:#b1bfbd}#bar{font:14px monospace}.off{opacity:.58}@media(max-width:370px){main{padding:7px}button,select{padding:0 6px}#board{gap:2px}#position{font-size:15px}.small{gap:3px}.small button,.small select{padding:0 5px}}
-#tap{padding:0 9px;font-size:14px;touch-action:none}#tap.flash{background:#efb478;color:#101516}#transport{gap:4px;padding:7px}#tempo{width:50px}#position{font-size:16px;overflow:hidden}#tools{margin-top:8px}#tools button,#tools select{font-size:13px;padding:0 9px;height:34px}#tools #quant{flex:1}#tools{gap:4px}#tools button,#tools select{padding:0 7px}#bar{font-size:12px}#board .hit.loose:after{content:"◆";font-size:8px}#board .hit.loose{border-bottom:3px solid #edac76}#board button{height:clamp(22px,3.15vh,36px)}@media(max-width:360px){#transport small{display:none}#tools{gap:3px}#tools button,#tools select{padding:0 5px}}</style>
+#tap{padding:0 9px;font-size:14px;touch-action:none}#tap.flash{background:#efb478;color:#101516}#transport{gap:4px;padding:7px}#tempo{width:50px}#position{font-size:16px;overflow:hidden}#tools{margin-top:8px}#tools button,#tools select{font-size:13px;padding:0 9px;height:34px}#tools #quant{flex:1}#tools{gap:4px}#tools button,#tools select{padding:0 7px}#bar{font-size:12px}#board .hit.loose:after{content:"◆";font-size:8px}#board .hit.loose{border-bottom:3px solid #edac76}#board button{height:clamp(22px,3.15vh,36px)}@media(max-width:360px){#transport small{display:none}#tools{gap:3px}#tools button,#tools select{padding:0 5px}}
+#keys{--whites:8}
+#keys button.upper{display:none}
+#keys .black{width:calc(68% / var(--whites));left:calc((100% + 3px) * var(--slot) / var(--whites) - 1.5px - 34% / var(--whites))}
+@media(orientation:landscape){
+ #keys{--whites:15}
+ #keys button.upper{display:flex}
+}
+@media(orientation:landscape) and (max-height:540px){
+ main:has(#keys:not(.pads)){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:6px max(10px,env(safe-area-inset-right)) 30px max(10px,env(safe-area-inset-left))}
+ main:has(#keys:not(.pads)) :is(header,#tracks,#panel,#status){grid-column:1/-1;min-width:0}
+ main:has(#keys:not(.pads)) #transport{grid-area:1/1;padding:3px}
+ main:has(#keys:not(.pads)) #tools{grid-area:1/2;margin:0}
+ main:has(#keys:not(.pads)) #panel{grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+ #panel:has(#keys:not(.pads)) .row{margin:0}
+ #keys:not(.pads){grid-column:1/-1;height:calc(100vh - 160px);height:clamp(145px,100dvh - 152px,380px);margin:0}
+ main:has(#keys:not(.pads)) #strip{grid-area:3/1}
+ main:has(#keys:not(.pads)) section:has(nav){grid-area:3/2;margin:0}
+ main:has(#keys:not(.pads)) :is(#bottom,#status){grid-column:1/-1;margin:0}
+ main:has(#keys:not(.pads)) header{order:5;margin:0}
+ main:has(#keys:not(.pads)) :is(button:not(#keys button),select,input){height:34px;font-size:13px;padding:0 7px}
+ main:has(#keys:not(.pads)) #position{font-size:14px}
+ main:has(#keys:not(.pads)) #tracks button{height:62px}
+}
+@media(orientation:landscape) and (max-width:730px){
+ main:has(#keys:not(.pads)) :is(#transport small,#cursor){display:none}
+ main:has(#keys:not(.pads)) :is(button:not(#keys button),select,input){padding:0 4px;font-size:12px}
+ main:has(#keys:not(.pads)) .row{gap:2px}
+}
+</style>
 <main><header><b><svg width="27" height="26" viewBox="0 0 27 26" stroke="#a9e4b7" stroke-width="3" stroke-linecap="round"><path d="M3 10v6m5-11v16m5-18v20m5-16v12m5-9v6"/></svg> BB DAW</b><input id="title" class=fill aria-label="Project name" maxlength=52><button id=files>Files ↗</button></header>
 <div class=row id=transport><button id=play class=go aria-label="Play or stop">▶</button><button id=rec>● Rec</button><span id=position class=fill>1.1.1</span><button id=tap aria-label="Tap tempo">Tap</button><input type=number id=tempo min=45 max=200 inputmode=numeric aria-label=Tempo><small>BPM</small></div>
 <div class=row id=tools><button id=home aria-label="Return to start">|◀</button><button id=metro aria-pressed=false aria-label="Metronome" title="Metronome">Click</button><button id=loop>Loop off</button><button id=quant>Quantize</button><select id=division aria-label="Quantize interval"><option value=4>1/4</option><option value=2 selected>1/8</option><option value=1.3333333333333333>1/8 T</option><option value=1>1/16</option><option value=0.6666666666666666>1/16 T</option><option value=0.5>1/32</option></select></div>
@@ -213,10 +242,11 @@ function keyboard(p){
  let loc=div(row);loc.id='cursor';loc.textContent='Bar '+(page+1)+' · '+(cur%16+1)
  btn(row,'Rest ›',()=>advance())
  let k=div(p,drum()?'pads':'');k.id='keys'
- let list=drum()?kit():[0,2,4,5,7,9,11,12,1,3,6,8,10].map(i=>[pitch((T().oct+1)*12+i),(T().oct+1)*12+i])
+ let list=drum()?kit():[0,2,4,5,7,9,11,12,14,16,17,19,21,23,24,1,3,6,8,10,13,15,18,20,22].map(i=>[pitch((T().oct+1)*12+i),(T().oct+1)*12+i])
  list.forEach(([label,n],j)=>{
  let key=btn(k,label,null)
- if(!drum()&&j>=8){key.className='black';key.style.left=([1,2,4,5,6][j-8]*12.5-4.25)+'%';key.textContent='';key.setAttribute('aria-label',label)}
+ if(!drum()&&((j>=8&&j<15)||j>=20))key.classList.add('upper')
+ if(!drum()&&j>=15){key.classList.add('black');key.style.setProperty('--slot',[1,2,4,5,6,8,9,11,12,13][j-15]);key.textContent='';key.setAttribute('aria-label',label)}
  key.oncontextmenu=e=>e.preventDefault()
  key.onpointerdown=e=>{
  e.preventDefault();startAudio();key.setPointerCapture(e.pointerId);key.classList.add('pressed')
